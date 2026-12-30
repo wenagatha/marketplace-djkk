@@ -2,8 +2,8 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Search, LayoutGrid, MapPin } from 'lucide-react';
-import { CATEGORIES, LOCATIONS } from '@/data/mockData';
+import { Search, MapPin } from 'lucide-react';
+import { LOCATIONS } from '@/data/mockData';
 
 const QUICK_TABS = [
   { label: 'Semua', slug: '' },
@@ -79,23 +79,7 @@ export default function HeroSearch() {
           onSubmit={handleSubmit}
           className="grid w-full max-w-4xl grid-cols-1 gap-2 rounded-2xl bg-white p-2 shadow-2xl md:grid-cols-12 md:items-center"
         >
-          <div className="flex items-center gap-2 rounded-xl border border-slate-200 px-3 py-2.5 md:col-span-3">
-            <LayoutGrid className="h-4 w-4 shrink-0 text-slate-400" />
-            <select
-              value={category}
-              onChange={(e) => setCategory(e.target.value)}
-              className="w-full bg-transparent text-sm text-slate-700 outline-none"
-            >
-              <option value="">Semua Kategori</option>
-              {CATEGORIES.map((c) => (
-                <option key={c.id} value={c.slug}>
-                  {c.name}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div className="flex items-center gap-2 rounded-xl border border-slate-200 px-3 py-2.5 md:col-span-3">
+          <div className="flex items-center gap-2 rounded-xl border border-slate-200 px-3 py-2.5 md:col-span-4">
             <MapPin className="h-4 w-4 shrink-0 text-slate-400" />
             <select
               value={location}
@@ -110,7 +94,7 @@ export default function HeroSearch() {
             </select>
           </div>
 
-          <div className="flex items-center gap-2 rounded-xl border border-slate-200 px-3 py-2.5 md:col-span-4">
+          <div className="flex items-center gap-2 rounded-xl border border-slate-200 px-3 py-2.5 md:col-span-5">
             <Search className="h-4 w-4 shrink-0 text-slate-400" />
             <input
               type="text"

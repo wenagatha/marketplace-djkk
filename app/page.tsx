@@ -45,13 +45,13 @@ export default function HomePage() {
       <HeroSearch />
 
       {/* Section: Kategori */}
-      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
+      <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
         <div className="flex items-end justify-between gap-4">
           <div>
             <span className="inline-block rounded-md bg-blue-50 px-2.5 py-1 text-xs font-semibold text-blue-600">
               Jelajahi Kategori
             </span>
-            <h2 className="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">
+            <h2 className="mt-1.5 text-xl font-extrabold tracking-tight sm:text-2xl">
               Pilih Kategori Favoritmu
             </h2>
           </div>
@@ -64,17 +64,17 @@ export default function HomePage() {
           </Link>
         </div>
 
-        <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-5">
+        <div className="-mx-4 mt-5 flex gap-3 overflow-x-auto px-4 pb-2 sm:-mx-6 sm:px-6">
           {CATEGORIES.map((cat) => (
             <Link
               key={cat.id}
               href={`/search?category=${cat.slug}`}
-              className="group flex flex-col items-center justify-center rounded-2xl border border-slate-200 bg-white p-5 text-center transition hover:border-blue-300 hover:shadow-md"
+              className="group flex h-28 w-32 shrink-0 flex-col items-center justify-center rounded-xl border border-slate-200 bg-white p-2.5 text-center transition hover:border-blue-300 hover:shadow-md"
             >
-              <span className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-50 text-3xl transition group-hover:scale-110 group-hover:bg-blue-50">
+              <span className="mb-2 flex h-10 w-10 items-center justify-center rounded-xl bg-slate-50 text-2xl transition group-hover:scale-110 group-hover:bg-blue-50">
                 {cat.icon}
               </span>
-              <span className="text-sm font-semibold text-slate-800 group-hover:text-blue-600">
+              <span className="line-clamp-2 text-xs font-semibold leading-tight text-slate-800 group-hover:text-blue-600">
                 {cat.name}
               </span>
             </Link>
@@ -83,7 +83,7 @@ export default function HomePage() {
       </section>
 
       {/* Section: Iklan Terbaru / Rekomendasi */}
-      <section className="bg-white py-14">
+      <section className="bg-white py-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="text-center">
             <span className="text-xs font-semibold uppercase tracking-wider text-blue-600">

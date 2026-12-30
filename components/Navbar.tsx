@@ -2,26 +2,18 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { usePathname, useRouter } from 'next/navigation';
-import { Heart, Menu, MessageSquare, Plus, Store, MapPin, X } from 'lucide-react';
-import { LOCATIONS } from '@/data/mockData';
+import { usePathname } from 'next/navigation';
+import { Heart, Menu, MessageSquare, Plus, Store, X } from 'lucide-react';
 
 export default function Navbar() {
-  const router = useRouter();
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
-  const handleLocationChange = (location: string) => {
-    const params = new URLSearchParams();
-    if (location !== 'Semua Lokasi') params.set('location', location);
-    router.push(`/search${params.toString() ? `?${params.toString()}` : ''}`);
-  };
-
   return (
     <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-        {/* Logo & Lokasi */}
+        {/* Logo */}
         <div className="flex items-center gap-4">
           <Link href="/" className="flex items-center gap-2 text-xl font-extrabold tracking-tight text-slate-900">
             <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-sm text-white">
@@ -32,21 +24,6 @@ export default function Navbar() {
             </span>
           </Link>
 
-          <div className="hidden items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm text-slate-600 md:flex">
-            <MapPin className="h-4 w-4 text-blue-600" />
-            <select
-              aria-label="Pilih lokasi"
-              className="bg-transparent font-medium text-slate-700 outline-none"
-              defaultValue="Semua Lokasi"
-              onChange={(event) => handleLocationChange(event.target.value)}
-            >
-              {LOCATIONS.map((loc) => (
-                <option key={loc} value={loc}>
-                  {loc}
-                </option>
-              ))}
-            </select>
-          </div>
         </div>
 
         {/* Menu Aksi Utama */}
