@@ -2,22 +2,22 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import {
   ArrowLeft,
-  MessageSquare,
-  Heart,
   ShieldAlert,
-  Flag,
 } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import ListingGallery from '@/components/listings/ListingGallery';
 import ListingSpecsTable from '@/components/listings/ListingSpecsTable';
 import SellerSummaryCard from '@/components/listings/SellerSummaryCard';
 import AdminAiWidget from '@/components/listings/AdminAiWidget';
+import ListingActions from '@/components/listings/ListingActions';
 import CompactListingCard from '@/components/search/CompactListingCard';
 import { CATEGORIES, LISTINGS, formatRupiah } from '@/data/mockData';
 
 interface ListingDetailPageProps {
   params: Promise<{ id: string }>;
 }
+
+export const instant = false;
 
 export default async function ListingDetailPage({ params }: ListingDetailPageProps) {
   const { id } = await params;
@@ -101,34 +101,7 @@ export default async function ListingDetailPage({ params }: ListingDetailPagePro
 
             <ListingSpecsTable listing={listing} />
 
-            {/* CTA Utama */}
-            <div className="space-y-2.5 pt-2">
-              <Link
-                href={`/chat?listing=${listing.id}`}
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-blue-700"
-              >
-                <MessageSquare className="h-4 w-4" />
-                Chat Penjual {listing.aiActive ? '(Direspon Admin AI)' : ''}
-              </Link>
-
-              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                <button
-                  type="button"
-                  className="flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 transition hover:border-blue-300 hover:text-blue-600"
-                >
-                  <Heart className="h-4 w-4" />
-                  Simpan Favorit
-                </button>
-
-                <Link
-                  href={`/chat?listing=${listing.id}&report=1`}
-                  className="flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-600 transition hover:border-rose-200 hover:text-rose-600"
-                >
-                  <Flag className="h-4 w-4" />
-                  Laporkan Iklan
-                </Link>
-              </div>
-            </div>
+            <ListingActions listingId={listing.id} aiActive={listing.aiActive} />
 
             <SellerSummaryCard
               sellerId="seller-1"

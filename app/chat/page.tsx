@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Navbar from "@/components/Navbar";
 import { ChatSidebar } from "@/components/chat/chatSidebar";
 import { ChatRoom } from "@/components/chat/chatRoom";
@@ -14,6 +14,16 @@ export default function ChatPage() {
   const [selectedId, setSelectedId] = useState<string>(
     INITIAL_CONVERSATIONS[0].id
   );
+
+  useEffect(() => {
+    const listingId = new URLSearchParams(window.location.search).get("listing");
+    if (!listingId) return;
+
+    const conversation = INITIAL_CONVERSATIONS.find(
+      (item) => item.listingId === listingId
+    );
+    if (conversation) setSelectedId(conversation.id);
+  }, []);
 
   const activeConversation =
     conversations.find((c) => c.id === selectedId) ?? conversations[0];

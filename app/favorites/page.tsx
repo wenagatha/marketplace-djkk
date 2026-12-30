@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowUpDown, Heart, Plus } from "lucide-react";
 import Navbar from "@/components/Navbar";
@@ -17,9 +17,11 @@ import {
   INITIAL_FAVORITES,
   ListingCategory,
 } from "@/data/favoritesData";
+import { LISTINGS } from "@/data/mockData";
 
 type CategoryFilter = "all" | ListingCategory;
 type SortOption = "newest" | "price_asc" | "price_desc";
+const FAVORITES_STORAGE_KEY = "djki-favorite-listings";
 
 export default function FavoritesPage() {
   const [collections, setCollections] =
@@ -32,6 +34,53 @@ export default function FavoritesPage() {
   const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>("all");
   const [sortBy, setSortBy] = useState<SortOption>("newest");
   const [isModalOpen, setIsModalOpen] = useState(false);
+
+  useEffect(() => {
+    const storedIds = JSON.parse(
+      window.localStorage.getItem(FAVORITES_STORAGE_KEY) ?? "[]"
+    ) as string[];
+
+    setFavorites((current) => {
+      const savedListings: FavoriteListing[] = LISTINGS.filter(
+        (item) => storedIds.includes(item.id)
+      )
+        .filter((item) => !current.some((favorite) => favorite.id === item.id))
+        .map((item) => ({
+          id: item.id,
+          title: item.title,
+          price: item.price,
+          location: item.location,
+          imageUrl: item.image,
+          category: item.type === "property" ? "properti" : "barang",
+          badgeText: item.propertyDetails
+            ? `${item.propertyDetails.transaction} · ${item.propertyDetails.propertyType}`
+            : item.condition ?? "Iklan",
+          badgeColor: item.propertyDetails ? "blue" : "dark",
+          hasAdminAI: item.aiActive,
+          sellerName: item.sellerName,
+          sellerType: item.sellerType,
+          propertySpecs: item.propertyDetails
+            ? [
+                item.propertyDetails.buildingArea
+                  ? `LB ${item.propertyDetails.buildingArea}m²`
+                  : null,
+                item.propertyDetails.bedrooms
+                  ? `${item.propertyDetails.bedrooms} KT`
+                  : null,
+                item.propertyDetails.bathrooms
+                  ? `${item.propertyDetails.bathrooms} KM`
+                  : null,
+              ]
+                .filter(Boolean)
+                .join(" · ")
+            : undefined,
+          collectionIds: [],
+          savedAt: new Date().toISOString(),
+        }));
+
+      return [...current, ...savedListings];
+    });
+  }, []);
 
   const barangCount = favorites.filter((i) => i.category === "barang").length;
   const propertiCount = favorites.filter((i) => i.category === "properti").length;
@@ -55,6 +104,13 @@ export default function FavoritesPage() {
 
   const handleRemoveFavorite = (id: string) => {
     setFavorites((prev) => prev.filter((item) => item.id !== id));
+    const storedIds = JSON.parse(
+      window.localStorage.getItem(FAVORITES_STORAGE_KEY) ?? "[]"
+    ) as string[];
+    window.localStorage.setItem(
+      FAVORITES_STORAGE_KEY,
+      JSON.stringify(storedIds.filter((storedId) => storedId !== id))
+    );
   };
 
   const handleCreateCollection = (name: string) => {
